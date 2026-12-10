@@ -1,0 +1,8 @@
+.login {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.login__lead {
+  color: var(--ink-soft);
+}
