@@ -1,0 +1,54 @@
+:host {
+  display: inline-block;
+}
+
+.btn {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.3rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.btn--secondary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--danger {
+  background: var(--coral);
+  color: #fff;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
