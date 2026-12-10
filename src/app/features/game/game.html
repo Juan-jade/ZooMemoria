@@ -1,0 +1,58 @@
+<section class="game" aria-labelledby="game-title">
+  <header class="game__head">
+    <div>
+      <h1 id="game-title">Memoria del zoo</h1>
+      <p>Voltea las cartas y encuentra las {{ game.totalPairs }} parejas de animales.</p>
+    </div>
+    <app-button variant="secondary" (clicked)="restart()">Reiniciar</app-button>
+  </header>
+
+  <dl class="stats">
+    <div class="stats__item">
+      <dt>Intentos</dt>
+      <dd data-testid="attempts">{{ game.attempts() }}</dd>
+    </div>
+    <div class="stats__item">
+      <dt>Tiempo</dt>
+      <dd data-testid="time">{{ game.formattedTime() }}</dd>
+    </div>
+    <div class="stats__item">
+      <dt>Parejas</dt>
+      <dd data-testid="matches">{{ game.matches() }} de {{ game.totalPairs }}</dd>
+    </div>
+    <div class="stats__item">
+      <dt>Puntos</dt>
+      <dd data-testid="score">{{ game.score() }}</dd>
+    </div>
+  </dl>
+
+  @if (game.won()) {
+    <div class="victory" role="status" data-testid="victory">
+      <h2>¡Lo lograste!</h2>
+      <p>
+        Encontraste las {{ game.totalPairs }} parejas en {{ game.attempts() }} intentos y
+        {{ game.formattedTime() }}. Sumaste {{ game.score() }} puntos.
+      </p>
+    </div>
+  }
+
+  <div class="board" role="group" aria-label="Tablero de cartas">
+    @for (card of game.cards(); track card.id) {
+      <button
+        type="button"
+        class="card"
+        [class.card--up]="isFaceUp(card)"
+        [class.card--matched]="card.matched"
+        [attr.aria-label]="isFaceUp(card) ? card.name : 'Carta boca abajo'"
+        [attr.aria-pressed]="isFaceUp(card)"
+        [attr.aria-disabled]="card.matched"
+        (click)="onFlip(card)"
+      >
+        <span class="card__inner">
+          <span class="card__face card__face--back" aria-hidden="true"></span>
+          <span class="card__face card__face--front" aria-hidden="true">{{ card.symbol }}</span>
+        </span>
+      </button>
+    }
+  </div>
+</section>
