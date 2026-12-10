@@ -1,0 +1,23 @@
+<header class="navbar">
+  <div class="navbar__inner">
+    <a class="navbar__brand" routerLink="/">ZooMemoria</a>
+
+    <nav class="navbar__nav" aria-label="Principal">
+      <ul class="navbar__links">
+        @if (auth.isAuthenticated()) {
+          <li><a routerLink="/juego" routerLinkActive="is-active">Juego</a></li>
+          <li><a routerLink="/contacto" routerLinkActive="is-active">Contacto</a></li>
+        } @else {
+          <li><a routerLink="/login" routerLinkActive="is-active">Iniciar sesión</a></li>
+        }
+      </ul>
+    </nav>
+
+    @if (auth.isAuthenticated()) {
+      <div class="navbar__user">
+        <span class="navbar__hello">Hola, {{ auth.username() }}</span>
+        <app-button variant="danger" (clicked)="logout()">Cerrar sesión</app-button>
+      </div>
+    }
+  </div>
+</header>
