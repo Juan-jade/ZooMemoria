@@ -27,8 +27,7 @@ describe('AppButton', () => {
   let fixture: ComponentFixture<HostComponent>;
   let host: HostComponent;
 
-  const nativeButton = () =>
-    fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+  const nativeButton = () => fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
@@ -90,7 +89,8 @@ describe('AppButton', () => {
 
   it('should ignore and cancel a click that reaches onClick while disabled', () => {
     // Arrange
-    const button = fixture.debugElement.query(By.directive(AppButton)).componentInstance as AppButton;
+    const button = fixture.debugElement.query(By.directive(AppButton))
+      .componentInstance as AppButton;
     const emitSpy = vi.spyOn(button.clicked, 'emit');
     const event = new MouseEvent('click', { cancelable: true });
     button.disabled = true;
