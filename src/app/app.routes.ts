@@ -14,6 +14,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/game/game').then((m) => m.Game),
   },
+  {
+    path: 'contacto',
+    title: 'Contacto · ZooMemoria',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
+  },
   // Comodín (404): cualquier ruta desconocida redirige.
   { path: '**', redirectTo: 'juego' },
 ];

@@ -1,0 +1,106 @@
+<section class="contact panel" aria-labelledby="contact-title">
+  <h1 id="contact-title">Cuéntanos qué te pareció</h1>
+  <p class="contact__lead">Tu opinión nos ayuda a mejorar el zoológico de cartas.</p>
+
+  @if (sentBy(); as name) {
+    <p class="alert alert--success" role="status" data-testid="success">
+      ¡Gracias, {{ name }}! Recibimos tu comentario.
+    </p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label class="field__label" for="name">Nombre</label>
+      <input
+        id="name"
+        class="field__input"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+      />
+      @if (form.controls.name.touched && form.controls.name.errors; as errors) {
+        <p class="field__error" role="alert">
+          @if (errors['required']) {
+            Escribe tu nombre.
+          } @else if (errors['minlength']) {
+            El nombre debe tener al menos 3 caracteres.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="email">Correo electrónico</label>
+      <input
+        id="email"
+        class="field__input"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+      />
+      @if (form.controls.email.touched && form.controls.email.errors; as errors) {
+        <p class="field__error" role="alert">
+          @if (errors['required']) {
+            Escribe tu correo.
+          } @else if (errors['email']) {
+            Escribe un correo válido, por ejemplo nombre&#64;dominio.com.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="difficulty">Nivel de dificultad</label>
+      <select
+        id="difficulty"
+        class="field__input"
+        formControlName="difficulty"
+        [attr.aria-invalid]="form.controls.difficulty.touched && form.controls.difficulty.invalid"
+      >
+        <option value="" disabled>Elige un nivel</option>
+        @for (level of levels; track level.value) {
+          <option [value]="level.value">{{ level.label }}</option>
+        }
+      </select>
+      @if (form.controls.difficulty.touched && form.controls.difficulty.errors) {
+        <p class="field__error" role="alert">Elige el nivel de dificultad que jugaste.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="comment">Comentario</label>
+      <textarea
+        id="comment"
+        class="field__input"
+        formControlName="comment"
+        [attr.aria-invalid]="form.controls.comment.touched && form.controls.comment.invalid"
+      ></textarea>
+      @if (form.controls.comment.touched && form.controls.comment.errors; as errors) {
+        <p class="field__error" role="alert">
+          @if (errors['required']) {
+            Escribe tu comentario.
+          } @else if (errors['minlength']) {
+            El comentario debe tener al menos 10 caracteres.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="contact__terms" for="terms">
+        <input id="terms" type="checkbox" formControlName="terms" />
+        <span>Acepto los términos y condiciones</span>
+      </label>
+      @if (form.controls.terms.touched && form.controls.terms.errors) {
+        <p class="field__error" role="alert">Debes aceptar los términos para enviar.</p>
+      }
+    </div>
+
+    <div class="actions">
+      <app-button type="submit" [disabled]="form.invalid">Enviar comentario</app-button>
+      <app-button variant="secondary" (clicked)="clear()">Limpiar</app-button>
+    </div>
+  </form>
+</section>
