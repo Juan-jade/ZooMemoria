@@ -1,59 +1,87 @@
-# ZooMemoria
+# ZooMemoria 🦁
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Juego de memoria con animales hecho con **Angular 22** (componentes standalone, TypeScript estricto, detección de cambios sin zone.js) y **CSS propio**, sin librerías de UI.
 
-## Development server
+Encuentra las 8 parejas de animales en el menor número de intentos y tiempo. El juego y el formulario de contacto están protegidos por un inicio de sesión simulado.
 
-To start a local development server, run:
+## Capturas
+
+<!--
+Agrega tus capturas en docs/capturas/ y descomenta estas líneas:
+
+![Login](docs/capturas/login.png)
+![Juego](docs/capturas/juego.png)
+![Contacto](docs/capturas/contacto.png)
+-->
+
+> Pendiente: guarda las capturas en `docs/capturas/` (login, juego y contacto).
+
+## Funcionalidades
+
+- **Login**: formulario reactivo con validaciones. `AuthService` simulado (usuario `demo`, contraseña `1234`) que guarda la sesión en `localStorage`. `authGuard` protege `/juego` y `/contacto`, y hay botón de cerrar sesión.
+- **Juego de memoria**: cartas con emojis de animales que se voltean y se emparejan, contador de intentos, temporizador, puntos, mensaje de victoria y botón "Reiniciar". Toda la lógica vive en `GameService`.
+- **Contacto / feedback**: formulario reactivo (nombre, correo, dificultad, comentario y términos) con validaciones; el botón de envío está deshabilitado mientras el formulario sea inválido y se muestra un mensaje de éxito al enviar.
+- **`AppButton`**: botón reutilizable con variantes `primary`, `secondary` y `danger`, estado deshabilitado, `@Input` y `@Output`.
+- **Navegación**: rutas `/login`, `/juego`, `/contacto` y comodín (`**`) que redirige; barra de navegación con enlaces.
+
+## Requisitos
+
+- Node.js `^22.22.3`, `^24.15.0` o superior
+- npm 10 o superior
+- Git
+
+## Instalación
+
+```bash
+git clone <url-del-repositorio>
+cd ZooMemoria
+npm install
+```
+
+## Ejecutar
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre <http://localhost:4200> e inicia sesión con `demo` / `1234`.
 
-## Code scaffolding
+> Si no tienes Angular CLI global, usa `npx ng serve` o `npm start`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Pruebas
 
 ```bash
-ng generate --help
+ng test              # modo interactivo (watch)
+ng test --watch=false  # una sola ejecución
 ```
 
-## Building
+El runner por defecto de Angular es Vitest. Las pruebas siguen el patrón Arrange-Act-Assert y usan mocks/spies para las dependencias.
 
-To build the project run:
+## Build
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+El resultado queda en `dist/ZooMemoria`.
 
-## Running unit tests
+## Estructura
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/app/
+├── core/
+│   ├── guards/      authGuard
+│   └── services/    AuthService, GameService
+├── features/
+│   ├── login/       formulario de acceso
+│   ├── game/        tablero del juego de memoria
+│   └── contact/     formulario de contacto / feedback
+└── shared/
+    └── components/  AppButton, Navbar
 ```
 
-## Running end-to-end tests
+## Flujo de trabajo con Git
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Rama principal: `main` (solo recibe merges).
+- Una rama por funcionalidad: `feature/shared-button`, `feature/login`, `feature/game`, `feature/contact`, `feature/navigation`, `feature/tests`, `docs/readme`.
+- Commits pequeños con [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
